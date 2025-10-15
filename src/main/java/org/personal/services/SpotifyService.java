@@ -22,14 +22,15 @@ public class SpotifyService {
     private final String CLIENT_SECRET  = "18ac60ca20c045558b37609a0456408c";
 
     //Declares and initializes a private instance variable
+    //TODO: Should I make 'spotifyApi' final?
     private SpotifyApi spotifyApi = new SpotifyApi.Builder()
             .setClientId(CLIENT_ID)                                     //Sets the application's Client ID
             .setClientSecret(CLIENT_SECRET)                             //Sets the application's Client Secret
             .setRedirectUri(URI.create("http://localhost:9000/login"))  //Sets the redirect URI
             .build();
 
-    //Declares a private, final instance variable for the Client Credentials authorization request object
-    //  - Creates and builds the request object to fetch an access token using the Client Credentials
+    //Instance variable for the Client Credentials authorization request object
+    //  - Creates and builds a request object to fetch an access token using the Client Credentials
     private final ClientCredentialsRequest CLIENT_CREDENTIAL_REQUEST = spotifyApi.clientCredentials().build();
 
     //A constructor for the 'SpotifyService' class
@@ -47,17 +48,17 @@ public class SpotifyService {
         }
     }
 
-    //Public method that takes an artist's name (String) and returns an 'Artist' object.
+    //Public method that takes an artist's name (String) and returns an 'Artist' object
     public Artist getArtist(String artistName) {
         //Prints 'artistName' to the console (for debugging/logging).
         System.out.println(artistName);
-        //Declares a local variable to start a search for 'artistName' and builds the request object.
+        //Declares a local variable to start a search for 'artistName' and builds the request object
         SearchArtistsRequest searchArtistsRequest = spotifyApi.searchArtists(artistName).build();
 
         try {
-            //Executes the search request and stores the paginated result in 'artistPaging'
+            // Executes the search request and stores the paginated result in 'artistPaging'
             final Paging<Artist> artistPaging = searchArtistsRequest.execute();
-            //Extracts the *first* artist (the most relevant one) from the 'artistPaging' array of artists
+            // Extracts the *first* artist (the most relevant one) from the 'artistPaging' array of artists
             return artistPaging.getItems()[0];
 
         } catch (IOException | ParseException | SpotifyWebApiException e) {
@@ -66,7 +67,7 @@ public class SpotifyService {
         return null;
     }
 
-    //Public method that takes an artist's ID (String) and returns an array of 'Track' objects (top tracks).
+    // Public method that takes an artist's ID (String) and returns an array of 'Track' objects (top tracks).
     public Track[] getArtistTracks(String artistId) {
 
         //A local variable for requesting an artist's top tracks, using 'artistId' and limits the results to the US

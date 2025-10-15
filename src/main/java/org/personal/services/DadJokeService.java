@@ -8,15 +8,20 @@ import org.springframework.http.HttpMethod;
 
 public class DadJokeService {
 
-    private RestTemplate restTemplate   = new RestTemplate();           //Indexes a REST template
-    private final String API_URL        = "https://icanhazdadjoke.com"; //Indexes the string for the website
+    private RestTemplate restTemplate   = new RestTemplate(); //Indexes a REST template
+    // TODO: Should I make 'restTemplate' final?
+
+    //private final String API_URL        = "https://icanhazdadjoke.com"; //Indexes the string for the website
+    //UPDATE: Converted to local variable in 'getDadJoke' method below
 
     public String getDadJoke(){
         HttpHeaders httpHeaders = new HttpHeaders();                    //Creates an 'HttpHeaders' instance
         httpHeaders.add("Accept", "text/plain");  //Returns the joke as plane text
 
-        //Creates 'HttpEntity' that bundles the request body (which is null,as it's a GET request) and the HTTP headers
-        HttpEntity <String> entity          = new HttpEntity<>(httpHeaders);
+        String API_URL                      = "https://icanhazdadjoke.com"; //Indexes the string for the website
+        HttpEntity <String> entity          = new HttpEntity<>(httpHeaders);//Bundles the request body and the HTTP headers
+        // 'request body': A GET request, so it equals 'null'
+
 
         //Executes an HTTP request using the 'restTemplate' (encapsulating the response data and status in 'response')
         ResponseEntity <String> response    = restTemplate.exchange(API_URL,
